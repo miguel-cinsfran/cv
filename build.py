@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Genera el CV en PDF (accesible, etiquetado) a partir de cv.html usando
+Genera el CV en PDF (accesible, etiquetado) a partir de index.html usando
 Chrome/Edge en modo headless. Uso:
 
     uv run build.py            # genera el PDF
@@ -16,7 +16,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-HTML = ROOT / "cv.html"
+HTML = ROOT / "index.html"
 OUT = ROOT / "CV_Miguel_Angel_Insfran_2026.pdf"
 
 CHROME_CANDIDATES = [
