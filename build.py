@@ -13,6 +13,8 @@ import os
 import sys
 import shutil
 import subprocess
+import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -41,11 +43,20 @@ def find_browser() -> str:
 def build() -> None:
     browser = find_browser()
     url = HTML.as_uri()
+    if OUT.exists():
+        OUT.unlink()  # arranca limpio: así no confundimos un PDF viejo con éxito
+    # Perfil temporal aislado: evita "engancharse" a un Chrome ya abierto
+    # (que sirve caché o no renderiza). Imprescindible si usás Chrome a diario.
+    profile = tempfile.mkdtemp(prefix="cv-chrome-")
     cmd = [
         browser,
         "--headless=new",
         "--disable-gpu",
         "--no-sandbox",
+        f"--user-data-dir={profile}",   # perfil limpio y propio
+        "--no-first-run",               # sin asistente de 1er arranque (si no, no renderiza)
+        "--no-default-browser-check",
+        "--disable-extensions",
         "--no-pdf-header-footer",
         "--export-tagged-pdf",          # PDF etiquetado / accesible (PDF-UA)
         "--generate-pdf-document-outline",
@@ -56,8 +67,20 @@ def build() -> None:
     ]
     print(f"Navegador: {browser}")
     print(f"Render:    {HTML.name}  ->  {OUT.name}")
-    res = subprocess.run(cmd, capture_output=True, text=True)
-    if res.returncode != 0 or not OUT.exists():
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        # Chrome headless suele devolver el control ANTES de terminar de escribir
+        # el PDF (el padre sale, los hijos siguen). Esperamos a que aparezca el
+        # archivo antes de limpiar el perfil (si lo borramos, matamos el render).
+        deadline = time.time() + 20
+        while time.time() < deadline:
+            if OUT.exists() and OUT.stat().st_size > 0:
+                break
+            time.sleep(0.4)
+    finally:
+        shutil.rmtree(profile, ignore_errors=True)
+
+    if not (OUT.exists() and OUT.stat().st_size > 0):
         print(res.stdout)
         print(res.stderr)
         sys.exit(f"Falló la generación (código {res.returncode}).")
