@@ -1,0 +1,392 @@
+/* ============================================================
+   CV · Miguel Ángel Insfrán
+   Paleta: tinta cálida + granate + papel marfil + oro viejo.
+   Tipografía: Fraunces (display) + Public Sans (texto).
+   ============================================================ */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('fonts/Fraunces.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Public Sans';
+  src: url('fonts/PublicSans.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* --- Tamaño de hoja: OFICIO (Folio) 216 × 330 mm.
+         Cambiá a "210mm 297mm" para A4. --- */
+  --page-w: 216mm;
+  --page-h: 330mm;
+  --pad-x: 16mm;
+
+  /* --- Paleta --- */
+  --paper:     #FBF8F2;  /* marfil cálido            */
+  --ink:       #221D24;  /* tinta casi negra (band)  */
+  --text:      #34303A;  /* cuerpo                   */
+  --muted:     #7C7682;  /* metadatos                */
+  --accent:    #71283A;  /* granate / vino           */
+  --accent-ink:#8A3344;  /* granate sobre tinta      */
+  --gold:      #A98646;  /* oro viejo (filetes)      */
+  --rule:      #E7E0D4;  /* hairline sobre papel     */
+  --rail-bg:   #F3EEE4;  /* tinte de la barra        */
+  --rail-rule: #E0D8C8;
+  --on-ink:    #F4EFE7;  /* texto sobre tinta        */
+  --on-ink-dim:#C9C0CC;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ddd;            /* sólo se ve en pantalla */
+  color: var(--text);
+  font-family: 'Public Sans', system-ui, sans-serif;
+  font-size: 10pt;
+  line-height: 1.46;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Hoja ---- */
+.sheet {
+  position: relative;
+  width: var(--page-w);
+  min-height: var(--page-h);
+  margin: 0 auto;
+  background: var(--paper);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============ ENCABEZADO ============ */
+.masthead {
+  position: relative;
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 13mm var(--pad-x) 9mm;
+}
+.masthead::after {           /* filete de oro inferior */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2.2pt;
+  background: linear-gradient(90deg, var(--accent-ink) 0%, var(--gold) 60%, var(--gold) 100%);
+}
+
+.masthead-id { max-width: 130mm; }
+
+.name {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: 33pt;
+  line-height: 1.02;
+  letter-spacing: 0.2pt;
+  margin: 0;
+  color: #fff;
+}
+.role {
+  margin: 4mm 0 0;
+  font-weight: 600;
+  font-size: 10.5pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.role .sep { color: var(--on-ink-dim); margin: 0 0.4em; }
+
+/* Avatar */
+.avatar {
+  position: absolute;
+  top: 11mm;
+  right: var(--pad-x);
+  width: 31mm;
+  height: 31mm;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1.6pt var(--gold), 0 0 0 4.2pt var(--ink);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+.monogram {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 15pt;
+  letter-spacing: 0.06em;
+  color: var(--on-ink);
+}
+
+/* Contacto */
+.contact {
+  font-style: normal;
+  margin-top: 7mm;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 3mm;
+  font-size: 8.6pt;
+  letter-spacing: 0.01em;
+  color: var(--on-ink-dim);
+}
+.contact a { color: var(--on-ink); text-decoration: none; }
+.contact a:hover { text-decoration: underline; }
+.contact .dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: inline-block;
+}
+
+/* ============ LAYOUT ============ */
+.layout {
+  flex: 1 1 auto;             /* ocupa toda la altura entre header y pie */
+  display: grid;
+  grid-template-columns: 1fr 62mm;
+  gap: 11mm;
+  padding: 9mm var(--pad-x) 9mm;
+}
+/* Las dos columnas se estiran y reparten su contenido para terminar a la
+   misma altura: simetría vertical y página llena. */
+.primary, .rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.rail {
+  border-left: 0.6pt solid var(--rail-rule);
+  padding-left: 9mm;
+}
+
+.block { margin-bottom: 0; }
+
+/* Títulos de sección (eyebrow) */
+.sec {
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 3.5mm;
+  padding-bottom: 1.6mm;
+  border-bottom: 0.6pt solid var(--rule);
+  position: relative;
+}
+.sec::after {                 /* acento dorado bajo el título */
+  content: "";
+  position: absolute;
+  left: 0; bottom: -0.6pt;
+  width: 13mm; height: 1.6pt;
+  background: var(--gold);
+}
+
+/* Perfil */
+.lead {
+  margin: 0;
+  font-size: 10.3pt;
+  line-height: 1.5;
+}
+.lead strong { color: var(--ink); font-weight: 700; }
+
+/* Proyecto de tesis */
+.project {
+  background: var(--rail-bg);
+  border-left: 2.6pt solid var(--accent);
+  padding: 4mm 5mm 4mm 5.5mm;
+}
+.project-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 13pt;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 2.5mm;
+}
+.project p { margin: 0 0 2.5mm; font-size: 9.7pt; }
+.project p:last-child { margin-bottom: 0; }
+
+/* Experiencia */
+.job { margin-bottom: 5mm; }
+.job:last-child { margin-bottom: 0; }
+.job-role {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 12pt;
+  color: var(--ink);
+  margin: 0;
+}
+.job-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+  margin: 0.6mm 0 1.8mm;
+}
+.job-meta .org {
+  font-weight: 700;
+  font-size: 9pt;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  text-transform: none;
+}
+.job-meta .when {
+  font-size: 8.4pt;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.job-desc { margin: 0 0 1.6mm; font-size: 9.6pt; }
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.job ul li {
+  position: relative;
+  padding-left: 4.5mm;
+  margin-bottom: 1.4mm;
+  font-size: 9.4pt;
+  line-height: 1.4;
+}
+.job ul li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.62em;
+  width: 4px; height: 4px;
+  background: var(--gold);
+  transform: rotate(45deg);   /* rombo */
+}
+
+/* ---- Barra lateral ---- */
+.skill-cat {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 3.5mm 0 1.4mm;
+}
+.skill-cat:first-of-type { margin-top: 0; }
+.skills li {
+  position: relative;
+  padding-left: 4mm;
+  margin-bottom: 1mm;
+  font-size: 9pt;
+  line-height: 1.35;
+  color: var(--text);
+}
+.skills li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.58em;
+  width: 3.5px; height: 3.5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.edu { margin-bottom: 4mm; }
+.edu:last-child { margin-bottom: 0; }
+.edu-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 10.5pt;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0;
+}
+.edu .job-meta { flex-direction: column; align-items: flex-start; gap: 0; margin: 0.4mm 0 1mm; }
+.edu .when { margin-top: 0.3mm; }
+.edu-note {
+  position: relative;
+  padding-left: 4mm;
+  margin: 0;
+  font-size: 9pt;
+  color: var(--text);
+}
+.edu-note::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.58em;
+  width: 3.5px; height: 3.5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.langs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.2mm 0;
+  border-bottom: 0.5pt dotted var(--rail-rule);
+  font-size: 9.4pt;
+}
+.langs li:last-child { border-bottom: none; }
+.langs .lang { font-weight: 700; color: var(--ink); }
+.langs .level { color: var(--muted); font-size: 8.6pt; }
+
+/* ---- Pie / colofón (espeja el encabezado) ---- */
+.colophon {
+  flex: 0 0 auto;
+  position: relative;
+  text-align: center;
+  padding: 5mm var(--pad-x) 6mm;
+  font-size: 8.4pt;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.colophon::before {           /* filete dorado superior, como el del header */
+  content: "";
+  position: absolute;
+  top: 0; left: var(--pad-x); right: var(--pad-x);
+  height: 1pt;
+  background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+}
+.colophon .sep { color: var(--accent); margin: 0 0.5em; }
+
+/* ============ PANTALLA ============ */
+@media screen {
+  body { padding: 24px 0; }
+  .sheet {
+    box-shadow: 0 10px 40px rgba(0,0,0,0.22);
+    border-radius: 2px;
+  }
+}
+
+/* ============ IMPRESIÓN / PDF ============ */
+@page {
+  size: 216mm 330mm;   /* OFICIO — coincide con --page-w/--page-h */
+  margin: 0;
+}
+@media print {
+  html, body { background: #fff; }
+  body { padding: 0; }
+  .sheet {
+    box-shadow: none;
+    width: 100%;
+    min-height: 100vh;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
