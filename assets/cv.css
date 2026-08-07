@@ -142,6 +142,7 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 3mm;
+  max-width: 150mm;
   font-size: 8.6pt;
   letter-spacing: 0.01em;
   color: var(--on-ink-dim);
