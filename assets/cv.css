@@ -68,8 +68,8 @@ html, body {
 /* ============ ENCABEZADO ============ */
 .masthead {
   position: relative;
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--rail-bg);
+  color: var(--text);
   padding: 13mm var(--pad-x) 9mm;
 }
 .masthead::after {           /* filete de oro inferior */
@@ -90,7 +90,7 @@ html, body {
   line-height: 1.02;
   letter-spacing: 0.2pt;
   margin: 0;
-  color: #fff;
+  color: var(--ink);
 }
 .role {
   margin: 4mm 0 0;
@@ -98,21 +98,21 @@ html, body {
   font-size: 10.5pt;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--accent);
 }
-.role .sep { color: var(--on-ink-dim); margin: 0 0.4em; }
+.role .sep { color: var(--gold); margin: 0 0.4em; }
 
 /* Avatar */
 .avatar {
   position: absolute;
-  top: 11mm;
+  top: 8.5mm;
   right: var(--pad-x);
-  width: 31mm;
-  height: 31mm;
+  width: 42mm;
+  height: 42mm;
   margin: 0;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 1.6pt var(--gold), 0 0 0 4.2pt var(--ink);
+  box-shadow: 0 0 0 1.6pt var(--gold), 0 0 0 4.2pt var(--rail-bg);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -142,12 +142,12 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 3mm;
-  max-width: 150mm;
+  max-width: 138mm;
   font-size: 8.6pt;
   letter-spacing: 0.01em;
-  color: var(--on-ink-dim);
+  color: var(--muted);
 }
-.contact a { color: var(--on-ink); text-decoration: none; }
+.contact a { color: var(--text); text-decoration: none; }
 .contact a:hover { text-decoration: underline; }
 .contact .dot {
   width: 3px; height: 3px;
@@ -205,6 +205,20 @@ html, body {
   line-height: 1.5;
 }
 .lead strong { color: var(--ink); font-weight: 700; }
+
+/* Resumen a todo el ancho, con filete dorado que lo separa de las columnas */
+.summary {
+  padding: 7mm var(--pad-x) 0;
+}
+.summary .lead { max-width: none; }
+.summary + .layout { padding-top: 6mm; }
+.summary::after {
+  content: "";
+  display: block;
+  height: 0.6pt;
+  margin-top: 5mm;
+  background: linear-gradient(90deg, var(--gold) 0, var(--gold) 13mm, var(--rule) 13mm, var(--rule) 100%);
+}
 
 /* Proyecto de tesis */
 .project {
