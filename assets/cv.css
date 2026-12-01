@@ -28,7 +28,7 @@
   --paper:     #FBF8F2;  /* marfil cálido            */
   --ink:       #221D24;  /* tinta casi negra (band)  */
   --text:      #34303A;  /* cuerpo                   */
-  --muted:     #7C7682;  /* metadatos                */
+  --muted:     #6B6571;  /* metadatos                */
   --accent:    #71283A;  /* granate / vino           */
   --accent-ink:#8A3344;  /* granate sobre tinta      */
   --gold:      #A98646;  /* oro viejo (filetes)      */
@@ -160,8 +160,8 @@ html, body {
 .layout {
   flex: 1 1 auto;             /* ocupa toda la altura entre header y pie */
   display: grid;
-  grid-template-columns: 1fr 62mm;
-  gap: 11mm;
+  grid-template-columns: 1fr 55mm;
+  gap: 9mm;
   padding: 9mm var(--pad-x) 9mm;
 }
 /* Las dos columnas se estiran y reparten su contenido para terminar a la
@@ -222,6 +222,9 @@ html, body {
 }
 .project p { margin: 0 0 2.5mm; font-size: 9.7pt; }
 .project p:last-child { margin-bottom: 0; }
+.project + .project { margin-top: 5mm; }
+.project .project-link { margin: 0; font-size: 8.8pt; }
+.project .project-link a { color: inherit; text-decoration: underline; }
 
 /* Experiencia */
 .job { margin-bottom: 5mm; }
